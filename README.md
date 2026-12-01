@@ -9,7 +9,7 @@ Site vitrine de Net'Offres (https://netoffres.fr), HTML/CSS statique servi par G
 | `style.css` | Couleurs #13233F (bleu nuit) et #C9A46A (or), mise en page mobile |
 | `CNAME` | Domaine personnalisé `netoffres.fr` pour GitHub Pages |
 
-## Formulaire Tally (à créer dans Tally, puis remplacer `TALLY_FORM_ID` dans `index.html`)
+## Formulaire Tally (à créer dans Tally, puis identifiant `BEkxj4`, intégré dans `index.html`)
 
 Les intitulés comptent : l'import automatique (`tally_import.py` dans boamp_alertes) reconnaît les questions par leur titre.
 
@@ -25,7 +25,7 @@ Les intitulés comptent : l'import automatique (`tally_import.py` dans boamp_ale
 | Types d'alertes | Cases à cocher : Tous les marchés, Petits marchés, Sous-traitance | oui |
 | CGV | Case à cocher « J'accepte les conditions générales de vente » (lien vers /cgv.html) | oui |
 
-## Mise en ligne (pas encore faite)
+## Mise en ligne (faite le 01/12/2026)
 
 1. Activer GitHub Pages sur la branche `main` (Settings > Pages), domaine `netoffres.fr`, « Enforce HTTPS ».
 2. Chez OVH, zone DNS de netoffres.fr : **ne modifier que les enregistrements du site**, jamais les MX
