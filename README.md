@@ -34,28 +34,29 @@ Les intitulés comptent : l'import automatique (`tally_import.py` dans boamp_ale
      185.199.108.153, 185.199.109.153, 185.199.110.153, 185.199.111.153 ;
    - `www` : CNAME vers `mozzazz.github.io.`
 
-## Parcours (branche `parcours`)
+## Parcours (branche `parcours`) : assistant pas à pas
 
-| Page | Contenu |
+`assistant.js` : une question par écran, barre de progression, retour, glissement + fondu 250 ms, coche animée
+après l'envoi du formulaire (message `Tally.FormSubmitted`), animations coupées si « réduire les animations » est actif.
+
+| Page | Écrans |
 |---|---|
-| `index.html` | « Vous êtes… ? » : particulier ou professionnel |
-| `particuliers.html` | 3 étapes, formulaire Tally `PARTICULIERS_FORM_ID` (à remplacer dans le script en bas de page), mention RGPD |
-| `pros.html` | Étape 1 métiers, étape 2 formules adaptées, étape 3 formulaire BEkxj4 pré-rempli |
+| `index.html` | 2 cartes : particulier / professionnel |
+| `pros.html` | métiers (plusieurs) → départements → types d'alertes (plusieurs) → formule adaptée → Tally BEkxj4 |
+| `particuliers.html` | type de travaux → code postal (vérifié par geo.api.gouv.fr) → délai → description + budget → Tally 7X2NOR |
 
-Pré-remplissage (pros.html) : le site ajoute `?formule=Premium&metiers=Peinture, Électricité` à l'adresse du formulaire.
-Dans Tally, ajouter un bloc **Champs cachés** (Hidden fields) avec les deux champs `formule` et `metiers` ;
-l'import les lit comme les questions visibles (titres « formule » et « metiers »).
+### Tally BEkxj4 (essai pro)
 
-Formulaire Tally « particuliers » (titres exacts, reconnus par `particuliers.py` dans boamp_alertes) :
-
-| Question | Type Tally | Obligatoire |
+| Garder | Retirer | Champs cachés à créer (nom exact) |
 |---|---|---|
-| Nom | Texte court | oui |
-| Téléphone | Téléphone | oui |
-| E-mail | E-mail | oui |
-| Code postal | Texte court | oui |
-| Type de travaux | Choix unique : Nettoyage, Peinture, Plomberie / chauffage, Électricité, Couverture / charpente, Maçonnerie / gros œuvre, Menuiserie, Plâtrerie / isolation, Films & vitrage | oui |
-| Description | Texte long | oui |
-| Délai | Choix unique : Urgent, Sous 1 mois, Sous 3 mois, Pas pressé | oui |
-| Budget | Texte court | non |
-| Consentement | Case à cocher « J'accepte que ma demande et mes coordonnées soient transmises à 3 professionnels au maximum de mon secteur, qui pourront me recontacter » | oui |
+| Nom, Société, E-mail, Téléphone, CGV | Formule, Métiers, Départements, Types d'alertes | `formule`, `metiers`, `departements`, `types` |
+
+### Tally 7X2NOR (demande de particulier)
+
+| Garder | Retirer | Champs cachés à créer (nom exact) |
+|---|---|---|
+| Nom, Téléphone, E-mail, Consentement | Code postal, Type de travaux, Description, Délai, Budget | `travaux`, `code_postal`, `delai`, `budget`, `description` |
+
+Valeurs envoyées : `formule` = Nettoyage / Essentiel / Premium / Max ; `metiers` = libellés séparés par des virgules ;
+`departements` = numéros séparés par des espaces ; `types` = tous / petits / sous-traitance ; `travaux` = un libellé de métier ;
+`code_postal` = 5 chiffres ; `delai` = Urgent / Sous 1 mois / Sous 3 mois / Pas pressé ; `budget` = tranche (peut être vide).
