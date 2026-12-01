@@ -33,3 +33,29 @@ Les intitulés comptent : l'import automatique (`tally_import.py` dans boamp_ale
    - remplacer l'enregistrement A actuel de `netoffres.fr` (213.186.33.5, hébergement OVH) par
      185.199.108.153, 185.199.109.153, 185.199.110.153, 185.199.111.153 ;
    - `www` : CNAME vers `mozzazz.github.io.`
+
+## Parcours (branche `parcours`)
+
+| Page | Contenu |
+|---|---|
+| `index.html` | « Vous êtes… ? » : particulier ou professionnel |
+| `particuliers.html` | 3 étapes, formulaire Tally `PARTICULIERS_FORM_ID` (à remplacer dans le script en bas de page), mention RGPD |
+| `pros.html` | Étape 1 métiers, étape 2 formules adaptées, étape 3 formulaire BEkxj4 pré-rempli |
+
+Pré-remplissage (pros.html) : le site ajoute `?formule=Premium&metiers=Peinture, Électricité` à l'adresse du formulaire.
+Dans Tally, ajouter un bloc **Champs cachés** (Hidden fields) avec les deux champs `formule` et `metiers` ;
+l'import les lit comme les questions visibles (titres « formule » et « metiers »).
+
+Formulaire Tally « particuliers » (titres exacts, reconnus par `particuliers.py` dans boamp_alertes) :
+
+| Question | Type Tally | Obligatoire |
+|---|---|---|
+| Nom | Texte court | oui |
+| Téléphone | Téléphone | oui |
+| E-mail | E-mail | oui |
+| Code postal | Texte court | oui |
+| Type de travaux | Choix unique : Nettoyage, Peinture, Plomberie / chauffage, Électricité, Couverture / charpente, Maçonnerie / gros œuvre, Menuiserie, Plâtrerie / isolation, Films & vitrage | oui |
+| Description | Texte long | oui |
+| Délai | Choix unique : Urgent, Sous 1 mois, Sous 3 mois, Pas pressé | oui |
+| Budget | Texte court | non |
+| Consentement | Case à cocher « J'accepte que ma demande et mes coordonnées soient transmises à 3 professionnels au maximum de mon secteur, qui pourront me recontacter » | oui |

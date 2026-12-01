@@ -15,7 +15,7 @@
 <header class="entete">
   <div class="conteneur">
     <a class="marque" href="./"><span class="pastille">N</span><span>Net<span class="apostrophe">’</span>Offres</span></a>
-    <nav><a class="bouton discret" href="./#essai">Essai gratuit</a></nav>
+    <nav><a class="bouton discret" href="pros.html">Professionnels</a></nav>
   </div>
 </header>
 <main class="legal"><div class="conteneur">
@@ -29,6 +29,7 @@
 <ul>
   <li><strong>Clients et essais</strong> : nom, société, adresse e-mail, téléphone, métiers, départements, formule et préférences d'alertes, historique des alertes envoyées, demandes de dossiers.</li>
   <li><strong>Prospection</strong> : coordonnées professionnelles d'entreprises publiées dans les avis d'attribution de marchés publics (nom de l'entreprise, adresse e-mail professionnelle).</li>
+  <li><strong>Demandes de particuliers</strong> : nom, téléphone, adresse e-mail, code postal, type de travaux, description, délai et budget (facultatif), consentement.</li>
   <li><strong>Paiement</strong> : traité directement par Stripe ; Net'Offres ne voit ni ne conserve les numéros de carte.</li>
 </ul>
 
@@ -36,6 +37,7 @@
 <ul>
   <li>Envoi des alertes, aide au dossier, facturation : exécution du contrat (ou de l'essai demandé).</li>
   <li>Prospection par e-mail auprès de professionnels, sur un service en rapport avec leur activité : intérêt légitime. Chaque message permet de s'opposer en répondant « STOP » ; l'adresse est alors ajoutée à une liste d'opposition et n'est plus jamais contactée.</li>
+  <li>Transmission d'une demande de particulier à des professionnels : consentement, donné en cochant la case du formulaire. Sans consentement, la demande n'est pas traitée.</li>
   <li>Obligations comptables et fiscales : obligation légale.</li>
 </ul>
 
@@ -45,11 +47,20 @@
   <li>Essais non transformés et prospects : 3 ans après le dernier contact.</li>
   <li>Liste d'opposition (STOP) : aussi longtemps que nécessaire pour respecter votre choix.</li>
   <li>Historique des alertes envoyées : 30 jours.</li>
+  <li>Demandes de particuliers : 6 mois après l'envoi du formulaire, puis suppression automatique (y compris dans l'outil de formulaire).</li>
 </ul>
+
+<h2 id="particuliers">Demandes de particuliers</h2>
+<p>Quand vous décrivez vos travaux sur la page <a href="particuliers.html">Particuliers</a>, votre nom, votre téléphone, votre e-mail,
+votre code postal et la description de votre demande sont transmis à <strong>3 professionnels au maximum</strong>, abonnés à Net'Offres,
+exerçant le métier demandé dans votre département, choisis à tour de rôle. Ils les utilisent uniquement pour vous recontacter au sujet de cette demande.
+Nous conservons un journal des envois (date, métier, département, professionnels destinataires) sans vos coordonnées.
+Vos données sont supprimées automatiquement au bout de 6 mois. Vous pouvez demander leur suppression plus tôt en écrivant à
+<a href="mailto:contact@netoffres.fr?subject=Suppression%20de%20ma%20demande">contact@netoffres.fr</a>.</p>
 
 <h2>Destinataires et sous-traitants</h2>
 <p>Les données ne sont ni vendues ni louées. Elles sont traitées, pour notre compte, par : Brevo (Sendinblue SAS, France) pour l'envoi des e-mails ;
-Google (Gmail) comme messagerie de secours ; Tally (Tally BV, Belgique) pour le formulaire d'inscription ; Stripe pour le paiement ;
+Google (Gmail) comme messagerie de secours ; Tally (Tally BV, Belgique) pour les formulaires d'inscription et de demande de travaux ; Stripe pour le paiement ;
 GitHub (États-Unis) pour l'hébergement du site et des traitements automatiques ; Anthropic (États-Unis) pour l'aide à la rédaction
 des dossiers (formules Premium et Max). Les transferts hors Union européenne sont encadrés par les clauses contractuelles types de la Commission européenne
 ou le cadre de protection des données UE–États-Unis.</p>

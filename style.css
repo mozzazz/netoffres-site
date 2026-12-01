@@ -103,3 +103,34 @@ details p { margin: 10px 0 0; color: var(--gris); }
 .legal h2 { font-size: 1.5rem; margin-top: 1.6em; }
 .legal .maj { color: var(--gris); font-size: .92rem; }
 .a-completer { background: #fff3cd; padding: 0 4px; border-radius: 3px; }
+
+/* parcours (accueil, particuliers, pros) */
+[hidden] { display: none !important; }
+.accroche.courte { padding: 56px 0 64px; }
+.accroche.accueil { padding: 64px 0 80px; }
+.choix { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; margin-top: 30px; }
+.carte-choix { display: flex; flex-direction: column; gap: 10px; padding: 26px 24px; border-radius: var(--rayon);
+  background: var(--nuit-2); border: 1.5px solid rgba(201,164,106,.45); color: #dfe6f3; text-decoration: none;
+  transition: border-color .15s, transform .15s; }
+.carte-choix:hover, .carte-choix:focus-visible { border-color: var(--or); transform: translateY(-2px); }
+.choix-titre { font-family: "Cormorant Garamond", Georgia, serif; font-size: 1.75rem; font-weight: 600; color: #fff; line-height: 1.15; }
+.choix-texte { font-size: .98rem; color: #c9d3e6; flex: 1; }
+.choix-fleche { color: var(--or); font-weight: 700; }
+.etape-num { color: var(--or); font-weight: 700; text-transform: uppercase; letter-spacing: .06em; font-size: .82rem; margin-bottom: .4em; }
+.cases { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 10px; }
+.cases label { display: flex; align-items: center; gap: 10px; padding: 12px 14px; border: 1px solid var(--bord);
+  border-radius: 8px; cursor: pointer; background: #fff; font-size: .98rem; }
+.cases label:has(input:checked) { border-color: var(--or); background: var(--or-clair); }
+.cases input { width: 18px; height: 18px; accent-color: var(--nuit); flex: none; }
+.aide { color: var(--gris); font-size: .92rem; margin-top: 12px; }
+.formule.choisie { box-shadow: 0 0 0 3px var(--or); }
+.petites { margin-top: 22px; }
+.petites p { margin: 0 0 8px; color: var(--gris); font-size: .95rem; }
+.petites-liste { display: flex; flex-wrap: wrap; gap: 10px; }
+.petite-formule { font: inherit; font-size: .92rem; padding: 9px 14px; border-radius: 8px; border: 1px solid var(--bord);
+  background: #fff; color: var(--texte); cursor: pointer; text-align: left; }
+.petite-formule:hover, .petite-formule.choisie { border-color: var(--or); background: var(--or-clair); }
+.rgpd { margin-top: 22px; font-size: .9rem; color: var(--gris); border-left: 3px solid var(--or); padding: 2px 0 2px 14px; }
+.rgpd strong { color: var(--nuit); }
+.rgpd p { margin: 4px 0 0; }
+section[id] { scroll-margin-top: 64px; }
