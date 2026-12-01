@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Professionnels : essai gratuit 7 jours – Net'Offres</title>
+  <meta name="description" content="Les appels d'offres publics de vos métiers et départements chaque matin. Essai gratuit 7 jours, sans carte bancaire.">
+  <meta property="og:title" content="Net'Offres – Les marchés publics, chaque matin">
+  <meta property="og:description" content="Les appels d'offres de vos métiers et départements, chaque matin dans votre boîte mail. Essai gratuit 7 jours, sans carte.">
+  <meta property="og:image" content="https://netoffres.fr/logo_netoffres.png">
+  <meta name="theme-color" content="#13233F">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="page-assistant">
+<header class="entete">
+  <div class="conteneur">
+    <a class="marque" href="./"><span class="pastille">N</span><span>Net<span class="apostrophe">’</span>Offres</span></a>
+    <nav>
+      <a href="#questions">Questions</a>
+      <a class="bouton discret" href="particuliers.html">Particulier ?</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="zone-assistant">
+    <div class="conteneur">
+      <p class="intro-assistant">Essai gratuit 7 jours, sans carte bancaire : les appels d'offres de vos métiers, chaque matin.</p>
+      <div id="assistant">
+        <noscript><p>Le formulaire d'essai est ici : <a href="https://tally.so/r/BEkxj4">ouvrir le formulaire</a>.</p></noscript>
+      </div>
+    </div>
+  </section>
+  <section id="questions" class="questions-pros">
+    <div class="conteneur">
+      <h2>Questions fréquentes</h2>
+      <details><summary>D'où viennent les appels d'offres ?</summary><p>Des publications officielles et ouvertes : BOAMP, avis européens (TED) et flux publics des plateformes d'acheteurs. Nous ne nous connectons à aucun compte et ne contournons aucune protection.</p></details>
+      <details><summary>Que veut dire « Accessible petite entreprise » ?</summary><p>Un marché en procédure adaptée de moins de 40 000 €, ou un lot de votre métier estimé à moins de 40 000 €. Quand le montant n'est pas publié, nous ne le devinons pas : l'avis n'a pas le badge.</p></details>
+      <details><summary>Qu'est-ce que la rubrique sous-traitance ?</summary><p>Les marchés attribués récemment dans vos départements et vos métiers, d'après les données essentielles de la commande publique, avec le nom de l'entreprise titulaire : un bon point de départ pour proposer vos services en sous-traitance.</p></details>
+      <details><summary>Et les demandes de particuliers ?</summary><p>Quand un particulier de votre département demande un devis dans votre métier, sa demande peut vous être transmise : elle est envoyée à 3 abonnés au plus, à tour de rôle.</p></details>
+      <details><summary>Comment arrêter ?</summary><p>Répondez « STOP » à n'importe quel mail, ou passez par « Gérer mon abonnement » en bas de vos alertes. Sans engagement : l'abonnement s'arrête à la fin du mois en cours.</p></details>
+      <details><summary>Les dossiers préparés remplacent-ils mon travail ?</summary><p>Non : ce sont des brouillons à relire (zones « à compléter » signalées). Nous n'inventons jamais un prix, une référence ou une certification.</p></details>
+    </div>
+  </section>
+</main>
+
+<footer class="pied-page">
+  <div class="conteneur">
+    <span>© Net'Offres · <a href="mailto:contact@netoffres.fr">contact@netoffres.fr</a></span>
+    <nav>
+      <a href="mentions-legales.html">Mentions légales</a>
+      <a href="cgv.html">CGV</a>
+      <a href="confidentialite.html">Confidentialité</a>
+    </nav>
+  </div>
+</footer>
+<script src="assistant.js"></script>
+<script>
+(function () {
+  var METIERS = [
+    ["nettoyage", "Nettoyage"], ["peinture", "Peinture"], ["plomberie", "Plomberie / chauffage"],
+    ["electricite", "Électricité"], ["couverture", "Couverture / charpente"], ["maconnerie", "Maçonnerie / gros œuvre"],
+    ["menuiserie", "Menuiserie"], ["platrerie", "Plâtrerie / isolation"], ["films", "Films & vitrage"]];
+  var LIBELLE = {};
+  METIERS.forEach(function (m) { LIBELLE[m[0]] = m[1]; });
+  var OFFRES = {
+    Nettoyage: { detail: "Nettoyage seul : appels d'offres de nettoyage de vos départements", prix: "99,99 € HT / mois" },
+    Essentiel: { detail: "Bâtiment : vos métiers, le lot mis en avant, dossier à l'unité 49 € HT", prix: "129,99 € HT / mois" },
+    Premium: { detail: "Bâtiment + nettoyage, 5 dossiers préparés par mois (résumé, pièces, mémoire)", prix: "299,99 € HT / mois" },
+    Max: { detail: "Tout Premium + bordereau de prix et repères de prix, 10 dossiers par mois", prix: "349,99 € HT / mois" }
+  };
+  var REGIONS = [["Île-de-France", "75 77 78 91 92 93 94 95"], ["Nord – Pas-de-Calais", "59 62"],
+                 ["Rhône", "69"], ["Gironde", "33"], ["Bouches-du-Rhône", "13"]];
+  var DEP = /^(0[1-9]|[1-8][0-9]|9[0-5]|2A|2B|97[1-6])$/;
+
+  function secteurs(etat) {
+    var m = etat.metiers || [];
+    return { net: m.indexOf("nettoyage") >= 0, bat: m.some(function (x) { return x !== "nettoyage"; }) };
+  }
+  function offre(nom, mise) {
+    var o = OFFRES[nom];
+    return { valeur: nom, libelle: nom, detail: o.detail, prix: o.prix, mise: mise,
+             badge: nom === "Premium" && mise.indexOf("petite") < 0 ? "Le plus choisi" : null };
+  }
+
+  Assistant(document.getElementById("assistant"), {
+    etapes: [
+      { id: "metiers", type: "multiple", titre: "Quels sont vos métiers ?", aide: "Cochez tout ce que vous faites.",
+        options: METIERS.map(function (m) { return { valeur: m[0], libelle: m[1] }; }) },
+      { id: "departements", type: "libre", titre: "Dans quels départements ?",
+        aide: "Tapez les numéros (ex. 75, 92, 93) ou choisissez une zone.",
+        valide: function (etat) { return (etat.departements || []).length > 0; },
+        rendu: function (e, etat, suivant) {
+          etat.departements = etat.departements || [];
+          var champ = document.createElement("input");
+          champ.className = "assistant-champ"; champ.type = "text"; champ.inputMode = "text";
+          champ.placeholder = "75, 92, 93"; champ.autocomplete = "off"; champ.setAttribute("aria-label", "Départements");
+          var msg = document.createElement("p"); msg.className = "assistant-message";
+          var puces = document.createElement("div"); puces.className = "puces";
+          var raccourcis = document.createElement("div"); raccourcis.className = "raccourcis";
+          var bouton = document.createElement("button");
+          bouton.className = "bouton assistant-suivant"; bouton.type = "button"; bouton.textContent = "Continuer";
+          function maj() {
+            puces.innerHTML = "";
+            etat.departements.forEach(function (d) {
+              var p = document.createElement("span"); p.className = "puce"; p.textContent = d;
+              var x = document.createElement("button"); x.type = "button"; x.textContent = "✕";
+              x.setAttribute("aria-label", "Retirer " + d);
+              x.addEventListener("click", function () { etat.departements.splice(etat.departements.indexOf(d), 1); maj(); });
+              p.appendChild(x); puces.appendChild(p);
+            });
+            bouton.disabled = etat.departements.length === 0;
+          }
+          function ajouter(texte) {
+            var mauvais = [];
+            texte.toUpperCase().split(/[\s,;]+/).filter(Boolean).forEach(function (d) {
+              if (/^\d$/.test(d)) d = "0" + d;
+              if (DEP.test(d)) { if (etat.departements.indexOf(d) < 0) etat.departements.push(d); }
+              else mauvais.push(d);
+            });
+            msg.className = "assistant-message" + (mauvais.length ? " erreur" : "");
+            msg.textContent = mauvais.length ? "Département inconnu : " + mauvais.join(", ") : "";
+            maj();
+          }
+          champ.addEventListener("keydown", function (ev) {
+            if (ev.key === "Enter" || ev.key === ",") { ev.preventDefault(); ajouter(champ.value); champ.value = ""; }
+          });
+          champ.addEventListener("blur", function () { if (champ.value.trim()) { ajouter(champ.value); champ.value = ""; } });
+          REGIONS.forEach(function (r) {
+            var b = document.createElement("button"); b.type = "button"; b.className = "raccourci";
+            b.textContent = "+ " + r[0]; b.addEventListener("click", function () { ajouter(r[1]); });
+            raccourcis.appendChild(b);
+          });
+          bouton.addEventListener("click", function () { if (champ.value.trim()) { ajouter(champ.value); champ.value = ""; } suivant(); });
+          e.appendChild(champ); e.appendChild(msg); e.appendChild(puces); e.appendChild(raccourcis); e.appendChild(bouton);
+          maj();
+        } },
+      { id: "types", type: "multiple", titre: "Que voulez-vous recevoir ?", aide: "Plusieurs choix possibles.", colonnes: 1,
+        options: [
+          { valeur: "tous", libelle: "Tous les marchés", detail: "Tous les appels d'offres de vos métiers et départements" },
+          { valeur: "petits", libelle: "Les petits marchés", detail: "Badge « Accessible petite entreprise » : moins de 40 000 €" },
+          { valeur: "sous-traitance", libelle: "La sous-traitance", detail: "Les marchés gagnés près de chez vous, avec le nom du titulaire" }] },
+      { id: "formule", type: "unique", titre: "Votre formule", colonnes: 1,
+        aide: "Essai gratuit 7 jours, sans carte. Ensuite sans engagement, résiliable à tout moment.",
+        options: function (etat) {
+          var s = secteurs(etat);
+          if (s.net && s.bat) return [offre("Premium", "offre offre-avant"), offre("Max", "offre"),
+            { separation: "Ou un seul secteur :" }, offre("Nettoyage", "petite"), offre("Essentiel", "petite")];
+          if (s.net) return [offre("Nettoyage", "offre"), offre("Premium", "offre offre-avant"), offre("Max", "offre")];
+          return [offre("Essentiel", "offre"), offre("Premium", "offre offre-avant"), offre("Max", "offre")];
+        } },
+      { id: "coordonnees", type: "libre", titre: "Vos coordonnées",
+        aide: "Dernière étape : votre première alerte arrive le lendemain matin.",
+        rendu: ecranTally("BEkxj4", function (etat) {
+          return { formule: etat.formule,
+                   metiers: (etat.metiers || []).map(function (m) { return LIBELLE[m]; }).join(", "),
+                   departements: (etat.departements || []).join(" "),
+                   types: (etat.types || []).join(" ") };
+        }, 'Le formulaire ne s\'affiche pas ? <a href="{lien}">Ouvrez-le ici</a>.') }
+    ],
+    fin: { titre: "C'est parti !", texte: "Votre essai est enregistré. Vous recevez un mail de bienvenue dans l'heure, puis votre première alerte le lendemain matin." }
+  });
+})();
+</script>
+</body>
+</html>

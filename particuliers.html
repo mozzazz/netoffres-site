@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Trouver un artisan ou un nettoyeur – Net'Offres</title>
+  <meta name="description" content="Décrivez vos travaux : gratuitement, jusqu'à 3 artisans ou nettoyeurs de votre secteur vous recontactent.">
+  <meta name="theme-color" content="#13233F">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="page-assistant">
+<header class="entete">
+  <div class="conteneur">
+    <a class="marque" href="./"><span class="pastille">N</span><span>Net<span class="apostrophe">’</span>Offres</span></a>
+    <nav>
+      <a class="bouton discret" href="pros.html">Professionnel ?</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="zone-assistant">
+    <div class="conteneur">
+      <ol class="trois-etapes">
+        <li><strong>Gratuit</strong> et sans engagement</li>
+        <li><strong>3 pros au plus</strong>, de votre secteur</li>
+        <li><strong>Ils vous recontactent</strong> pour un devis</li>
+      </ol>
+      <div id="assistant">
+        <noscript><p>Écrivez-nous à <a href="mailto:contact@netoffres.fr?subject=Demande%20de%20travaux">contact@netoffres.fr</a>
+          avec votre code postal, le type de travaux et une description.</p></noscript>
+      </div>
+      <div class="rgpd">
+        <strong>Vos données</strong>
+        <p>Vos coordonnées et votre demande sont transmises à <strong>3 professionnels au maximum</strong>, abonnés à Net'Offres,
+          exerçant le métier demandé dans votre département, uniquement pour vous recontacter au sujet de cette demande.
+          Elles ne sont ni vendues ni utilisées pour de la publicité, et sont <strong>conservées 6 mois</strong> puis supprimées
+          automatiquement. Pour les faire supprimer plus tôt : <a href="mailto:contact@netoffres.fr?subject=Suppression%20de%20ma%20demande">contact@netoffres.fr</a>.
+          Détails dans la <a href="confidentialite.html#particuliers">politique de confidentialité</a>.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="pied-page">
+  <div class="conteneur">
+    <span>© Net'Offres · <a href="mailto:contact@netoffres.fr">contact@netoffres.fr</a></span>
+    <nav>
+      <a href="mentions-legales.html">Mentions légales</a>
+      <a href="cgv.html">CGV</a>
+      <a href="confidentialite.html">Confidentialité</a>
+    </nav>
+  </div>
+</footer>
+<script src="assistant.js"></script>
+<script>
+(function () {
+  var TRAVAUX = ["Peinture", "Plomberie / chauffage", "Électricité", "Couverture / charpente", "Maçonnerie / gros œuvre",
+                 "Menuiserie", "Plâtrerie / isolation", "Films & vitrage", "Nettoyage"];
+
+  Assistant(document.getElementById("assistant"), {
+    etapes: [
+      { id: "travaux", type: "unique", titre: "Quels travaux ?", aide: "Une demande par type de travaux.",
+        options: TRAVAUX.map(function (t) { return { valeur: t, libelle: t }; }) },
+      { id: "code_postal", type: "libre", titre: "Où ?", aide: "Le code postal du lieu des travaux.",
+        valide: function (etat) { return !!etat.cpValide; },
+        rendu: function (e, etat, suivant) {
+          var champ = document.createElement("input");
+          champ.className = "assistant-champ"; champ.type = "text"; champ.inputMode = "numeric"; champ.maxLength = 5;
+          champ.autocomplete = "postal-code"; champ.placeholder = "59000"; champ.setAttribute("aria-label", "Code postal");
+          champ.value = etat.code_postal || "";
+          var msg = document.createElement("p"); msg.className = "assistant-message"; msg.setAttribute("aria-live", "polite");
+          var bouton = document.createElement("button");
+          bouton.className = "bouton assistant-suivant"; bouton.type = "button"; bouton.textContent = "Continuer";
+          var requete = 0;
+          function verifier() {
+            var v = champ.value.replace(/\D/g, "").slice(0, 5);
+            if (champ.value !== v) champ.value = v;
+            etat.code_postal = v; etat.cpValide = false; bouton.disabled = true;
+            msg.className = "assistant-message"; msg.textContent = "";
+            if (v.length < 5) return;
+            if (!/^(0[1-9]|[1-8]\d|9[0-8])\d{3}$/.test(v)) { msg.className = "assistant-message erreur"; msg.textContent = "Ce code postal n'existe pas."; return; }
+            var n = ++requete;
+            msg.textContent = "Vérification…";
+            fetch("https://geo.api.gouv.fr/communes?codePostal=" + v + "&fields=nom&format=json")
+              .then(function (r) { if (!r.ok) throw new Error(); return r.json(); })
+              .then(function (communes) {
+                if (n !== requete) return;
+                if (!communes.length) { msg.className = "assistant-message erreur"; msg.textContent = "Code postal inconnu."; return; }
+                etat.cpValide = true; bouton.disabled = false;
+                msg.className = "assistant-message ok";
+                msg.textContent = "✓ " + communes.slice(0, 3).map(function (c) { return c.nom; }).join(", ") + (communes.length > 3 ? "…" : "");
+              })
+              .catch(function () {   // service de vérification indisponible : le format suffit
+                if (n !== requete) return;
+                etat.cpValide = true; bouton.disabled = false; msg.textContent = "";
+              });
+          }
+          champ.addEventListener("input", verifier);
+          champ.addEventListener("keydown", function (ev) { if (ev.key === "Enter" && etat.cpValide) suivant(); });
+          bouton.addEventListener("click", suivant);
+          e.appendChild(champ); e.appendChild(msg); e.appendChild(bouton);
+          verifier();
+        } },
+      { id: "delai", type: "unique", titre: "Pour quand ?", colonnes: 1,
+        options: [{ valeur: "Urgent", libelle: "Urgent", detail: "Dans les 15 jours" },
+                  { valeur: "Sous 1 mois", libelle: "Sous 1 mois" },
+                  { valeur: "Sous 3 mois", libelle: "Sous 3 mois" },
+                  { valeur: "Pas pressé", libelle: "Pas pressé", detail: "Je prépare mon projet" }] },
+      { id: "description", type: "libre", titre: "Décrivez votre projet",
+        aide: "Quelques lignes suffisent : surface, pièces, état actuel… Le budget est facultatif.",
+        valide: function (etat) { return (etat.description || "").trim().length >= 15; },
+        rendu: function (e, etat, suivant) {
+          var lab = document.createElement("label"); lab.className = "assistant-etiquette"; lab.textContent = "Description";
+          lab.htmlFor = "description";
+          var zone = document.createElement("textarea");
+          zone.id = "description"; zone.className = "assistant-champ"; zone.maxLength = 1000;
+          zone.placeholder = "Ex. : repeindre un séjour de 25 m², murs et plafond, dans une maison habitée.";
+          zone.value = etat.description || "";
+          var compte = document.createElement("p"); compte.className = "assistant-message";
+          var labB = document.createElement("span"); labB.className = "assistant-etiquette"; labB.textContent = "Budget (facultatif)";
+          var grille = document.createElement("div"); grille.className = "assistant-cartes";
+          ["Moins de 1 000 €", "1 000 à 5 000 €", "5 000 à 15 000 €", "Plus de 15 000 €"].forEach(function (b) {
+            var c = document.createElement("button"); c.type = "button"; c.className = "assistant-carte petite";
+            c.innerHTML = '<span class="carte-libelle"></span>'; c.firstChild.textContent = b;
+            c.setAttribute("aria-pressed", etat.budget === b ? "true" : "false");
+            c.addEventListener("click", function () {
+              etat.budget = etat.budget === b ? "" : b;
+              grille.querySelectorAll(".assistant-carte").forEach(function (x) {
+                x.setAttribute("aria-pressed", x.textContent === etat.budget ? "true" : "false");
+              });
+            });
+            grille.appendChild(c);
+          });
+          var bouton = document.createElement("button");
+          bouton.className = "bouton assistant-suivant"; bouton.type = "button"; bouton.textContent = "Continuer";
+          function maj() {
+            etat.description = zone.value;
+            var n = zone.value.trim().length;
+            bouton.disabled = n < 15;
+            compte.textContent = n < 15 ? "Encore " + (15 - n) + " caractère" + (15 - n > 1 ? "s" : "") + " au moins." : n + " / 1000";
+          }
+          zone.addEventListener("input", maj);
+          bouton.addEventListener("click", suivant);
+          e.appendChild(lab); e.appendChild(zone); e.appendChild(compte); e.appendChild(labB); e.appendChild(grille); e.appendChild(bouton);
+          maj();
+        } },
+      { id: "coordonnees", type: "libre", titre: "Vos coordonnées",
+        aide: "Pour que les professionnels puissent vous recontacter.",
+        rendu: ecranTally("7X2NOR", function (etat) {
+          return { travaux: etat.travaux, code_postal: etat.code_postal, delai: etat.delai,
+                   budget: etat.budget || "", description: (etat.description || "").trim() };
+        }, 'Le formulaire ne s\'affiche pas ? <a href="{lien}">Ouvrez-le ici</a>.') }
+    ],
+    fin: { titre: "Demande envoyée !", texte: "Nous la transmettons dans l'heure à 3 professionnels au plus de votre secteur ; ceux qui sont disponibles vous recontactent directement." }
+  });
+})();
+</script>
+</body>
+</html>
