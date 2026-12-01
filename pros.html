@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Professionnels – Les marchés publics de vos métiers, chaque matin – Net'Offres</title>
+  <meta name="description" content="Net'Offres envoie chaque matin aux entreprises du bâtiment et du nettoyage les appels d'offres publics de leurs métiers et départements. Essai gratuit 7 jours, sans carte bancaire.">
+  <meta property="og:title" content="Net'Offres – Les marchés publics, chaque matin">
+  <meta property="og:description" content="Les appels d'offres de vos métiers et départements, chaque matin dans votre boîte mail. Essai gratuit 7 jours, sans carte.">
+  <meta property="og:image" content="https://netoffres.fr/logo_netoffres.png">
+  <meta name="theme-color" content="#13233F">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="entete">
+  <div class="conteneur">
+    <a class="marque" href="./"><span class="pastille">N</span><span>Net<span class="apostrophe">’</span>Offres</span></a>
+    <nav>
+      <a href="#comment">Comment ça marche</a>
+      <a href="#questions">Questions</a>
+      <a class="bouton discret" href="#metiers">Essai gratuit</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="accroche courte">
+    <div class="conteneur">
+      <h1>Les marchés publics de vos métiers, <em>chaque matin</em> dans votre boîte mail.</h1>
+      <p class="sous-titre">Net'Offres lit pour vous le BOAMP, les avis européens et les plateformes des acheteurs,
+        et vous envoie seulement ce qui vous concerne, dans vos départements.</p>
+      <div class="actions">
+        <a class="bouton" href="#metiers">Essayer 7 jours gratuitement</a>
+        <span class="rassure">Sans carte bancaire · sans engagement</span>
+      </div>
+      <div class="points">
+        <div class="point"><strong>Votre lot, même noyé</strong>Le lot de votre métier repéré au milieu d'un chantier tous corps d'état.</div>
+        <div class="point"><strong>Petits marchés en tête</strong>Badge « Accessible petite entreprise » : procédures adaptées et lots de moins de 40 000 €.</div>
+        <div class="point"><strong>Sous-traitance</strong>Les marchés gagnés près de chez vous, avec le nom de l'entreprise titulaire.</div>
+        <div class="point"><strong>Sans doublon</strong>Un avis republié ou rectifié n'arrive qu'une fois.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Étape 1 : métiers -->
+  <section id="metiers">
+    <div class="conteneur">
+      <p class="etape-num">Étape 1 sur 3</p>
+      <h2>Vos métiers</h2>
+      <p class="intro">Cochez tout ce que vous faites : nous vous montrons ensuite les formules qui vous couvrent.</p>
+      <form class="cases" id="cases-metiers" onsubmit="return false">
+        <label><input type="checkbox" value="Nettoyage" data-secteur="nettoyage"> Nettoyage</label>
+        <label><input type="checkbox" value="Peinture" data-secteur="batiment"> Peinture</label>
+        <label><input type="checkbox" value="Plomberie / chauffage" data-secteur="batiment"> Plomberie / chauffage</label>
+        <label><input type="checkbox" value="Électricité" data-secteur="batiment"> Électricité</label>
+        <label><input type="checkbox" value="Couverture / charpente" data-secteur="batiment"> Couverture / charpente</label>
+        <label><input type="checkbox" value="Maçonnerie / gros œuvre" data-secteur="batiment"> Maçonnerie / gros œuvre</label>
+        <label><input type="checkbox" value="Menuiserie" data-secteur="batiment"> Menuiserie</label>
+        <label><input type="checkbox" value="Plâtrerie / isolation" data-secteur="batiment"> Plâtrerie / isolation</label>
+        <label><input type="checkbox" value="Films & vitrage" data-secteur="batiment"> Films &amp; vitrage</label>
+      </form>
+      <p class="aide" id="aide-metiers">Cochez au moins un métier.</p>
+    </div>
+  </section>
+
+  <!-- Étape 2 : formules adaptées -->
+  <section id="formules" class="doux">
+    <div class="conteneur">
+      <p class="etape-num">Étape 2 sur 3</p>
+      <h2>Les formules pour vous</h2>
+      <p class="intro">Prix mensuels hors taxes, sans engagement. Badge « petites entreprises » et sous-traitance inclus partout.</p>
+      <div class="formules" id="grille-formules">
+        <article class="formule" data-formule="Nettoyage">
+          <div class="tete"><h3>Nettoyage</h3><div class="secteur">Nettoyage seul</div><div class="prix">99,99 € <small>/ mois HT</small></div></div>
+          <ul>
+            <li>Appels d'offres de nettoyage de vos départements, chaque matin</li>
+            <li>Bureaux, écoles, vitrerie, parties communes, voirie</li>
+            <li>Badge « Accessible petite entreprise »</li>
+            <li>Sous-traitance : marchés gagnés près de chez vous</li>
+          </ul>
+          <div class="pied"><button class="bouton" type="button">Choisir Nettoyage</button></div>
+        </article>
+        <article class="formule" data-formule="Essentiel">
+          <div class="tete"><h3>Essentiel</h3><div class="secteur">Bâtiment</div><div class="prix">129,99 € <small>/ mois HT</small></div></div>
+          <ul>
+            <li>Appels d'offres de vos métiers du bâtiment et de vos départements</li>
+            <li>Le lot de votre métier mis en avant</li>
+            <li>Badge « Accessible petite entreprise »</li>
+            <li>Sous-traitance : marchés gagnés près de chez vous</li>
+            <li>Aide au dossier à l'unité : 49 € HT</li>
+          </ul>
+          <div class="pied"><button class="bouton" type="button">Choisir Essentiel</button></div>
+        </article>
+        <article class="formule avant" data-formule="Premium">
+          <div class="tete"><span class="badge">Le plus choisi</span><h3>Premium</h3><div class="secteur">Bâtiment + nettoyage</div><div class="prix">299,99 € <small>/ mois HT</small></div></div>
+          <ul>
+            <li>Tous vos métiers, bâtiment et nettoyage</li>
+            <li>Résumé du dossier en 1 page et liste des pièces à fournir</li>
+            <li>Brouillon du mémoire technique, DC1 / DC2 préremplis</li>
+            <li>5 dossiers préparés par mois, puis 29 € HT le dossier</li>
+            <li>Badge petites entreprises et sous-traitance</li>
+          </ul>
+          <div class="pied"><button class="bouton" type="button">Choisir Premium</button></div>
+        </article>
+        <article class="formule" data-formule="Max">
+          <div class="tete"><h3>Max</h3><div class="secteur">Bâtiment + nettoyage</div><div class="prix">349,99 € <small>/ mois HT</small></div></div>
+          <ul>
+            <li>Tout Premium</li>
+            <li>Bordereau de prix prérempli avec vos tarifs</li>
+            <li>Repère des prix du marché (montants attribués comparables)</li>
+            <li>10 dossiers préparés par mois, puis 29 € HT le dossier</li>
+            <li>Badge petites entreprises et sous-traitance</li>
+          </ul>
+          <div class="pied"><button class="bouton" type="button">Choisir Max</button></div>
+        </article>
+      </div>
+      <div class="petites" id="petites-formules" hidden>
+        <p>Vous préférez un seul secteur ?</p>
+        <div class="petites-liste"></div>
+      </div>
+      <p class="note">Un seul chantier gagné rembourse plusieurs années d'abonnement. Paiement mensuel par carte (Stripe) à la fin de l'essai, résiliable à tout moment : l'abonnement s'arrête à la fin du mois en cours.</p>
+    </div>
+  </section>
+
+  <!-- Étape 3 : formulaire -->
+  <section id="essai">
+    <div class="conteneur">
+      <p class="etape-num">Étape 3 sur 3</p>
+      <h2>Essai gratuit 7 jours</h2>
+      <p class="intro" id="resume-choix">Sans carte bancaire. La première alerte arrive le lendemain matin. La veille de la fin de l'essai, nous vous envoyons le lien pour continuer ; sans paiement, les alertes s'arrêtent, tout simplement.</p>
+      <div class="formulaire">
+        <iframe id="tally-pros" data-tally-src="https://tally.so/embed/BEkxj4?alignLeft=1&amp;hideTitle=1&amp;transparentBackground=1&amp;dynamicHeight=1"
+                loading="lazy" width="100%" height="900" frameborder="0" marginheight="0" marginwidth="0"
+                title="Essai gratuit Net'Offres"></iframe>
+      </div>
+      <p class="note">Le formulaire ne s'affiche pas ? <a id="lien-tally" href="https://tally.so/r/BEkxj4">Ouvrez-le ici</a>, ou écrivez à <a href="mailto:contact@netoffres.fr?subject=Essai%20gratuit%20Net'Offres">contact@netoffres.fr</a>.</p>
+    </div>
+  </section>
+
+  <section id="comment" class="doux">
+    <div class="conteneur">
+      <h2>Comment ça marche</h2>
+      <p class="intro">Pas de logiciel, pas de compte à créer : tout arrive par e-mail, avant 8 h.</p>
+      <div class="etapes">
+        <div class="etape"><div class="num">1</div><h3>Vous choisissez</h3><p>Vos métiers, vos départements et ce que vous voulez recevoir : tous les marchés, les petits seulement, la sous-traitance.</p></div>
+        <div class="etape"><div class="num">2</div><h3>Nous cherchons</h3><p>Chaque nuit : BOAMP, Journal officiel de l'Union européenne et plateformes publiques des acheteurs.</p></div>
+        <div class="etape"><div class="num">3</div><h3>Vous recevez</h3><p>Un seul mail clair : acheteur, lieu, montant estimé, date limite et lien direct vers le dossier.</p></div>
+        <div class="etape"><div class="num">4</div><h3>Vous répondez</h3><p>Avec Premium et Max, nous préparons le dossier : résumé, pièces à fournir, brouillon du mémoire technique.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="questions">
+    <div class="conteneur">
+      <h2>Questions fréquentes</h2>
+      <details><summary>D'où viennent les appels d'offres ?</summary><p>Des publications officielles et ouvertes : BOAMP, avis européens (TED) et flux publics des plateformes d'acheteurs. Nous ne nous connectons à aucun compte et ne contournons aucune protection.</p></details>
+      <details><summary>Que veut dire « Accessible petite entreprise » ?</summary><p>Un marché en procédure adaptée de moins de 40 000 €, ou un lot de votre métier estimé à moins de 40 000 €. Quand le montant n'est pas publié, nous ne le devinons pas : l'avis n'a pas le badge.</p></details>
+      <details><summary>Qu'est-ce que la rubrique sous-traitance ?</summary><p>Les marchés attribués récemment dans vos départements et vos métiers, d'après les données essentielles de la commande publique, avec le nom de l'entreprise titulaire : un bon point de départ pour proposer vos services en sous-traitance.</p></details>
+      <details><summary>Et les demandes de particuliers ?</summary><p>Quand un particulier de votre département demande un devis dans votre métier, sa demande peut vous être transmise : elle est envoyée à 3 abonnés au plus, à tour de rôle.</p></details>
+      <details><summary>Comment arrêter ?</summary><p>Répondez « STOP » à n'importe quel mail, ou passez par « Gérer mon abonnement » en bas de vos alertes. Sans engagement : l'abonnement s'arrête à la fin du mois en cours.</p></details>
+      <details><summary>Les dossiers préparés remplacent-ils mon travail ?</summary><p>Non : ce sont des brouillons à relire (zones « à compléter » signalées). Nous n'inventons jamais un prix, une référence ou une certification.</p></details>
+    </div>
+  </section>
+</main>
+
+<footer class="pied-page">
+  <div class="conteneur">
+    <span>© Net'Offres · <a href="mailto:contact@netoffres.fr">contact@netoffres.fr</a></span>
+    <nav>
+      <a href="mentions-legales.html">Mentions légales</a>
+      <a href="cgv.html">CGV</a>
+      <a href="confidentialite.html">Confidentialité</a>
+    </nav>
+  </div>
+</footer>
+<script>
+(function () {
+  var TALLY = "BEkxj4";
+  var cases = document.querySelectorAll("#cases-metiers input");
+  var grille = document.getElementById("grille-formules");
+  var cartes = {};
+  grille.querySelectorAll(".formule").forEach(function (c) { cartes[c.dataset.formule] = c; });
+  var petites = document.getElementById("petites-formules");
+  var listePetites = petites.querySelector(".petites-liste");
+  var choisie = null;
+
+  function metiers() { return Array.prototype.filter.call(cases, function (c) { return c.checked; }); }
+
+  // Affiche seulement les formules adaptées aux métiers cochés.
+  function majFormules() {
+    var m = metiers();
+    var net = m.some(function (c) { return c.dataset.secteur === "nettoyage"; });
+    var bat = m.some(function (c) { return c.dataset.secteur === "batiment"; });
+    document.getElementById("aide-metiers").hidden = m.length > 0;
+    var grandes, secondaires = [];
+    if (net && bat) { grandes = ["Premium", "Max"]; secondaires = ["Nettoyage", "Essentiel"]; }
+    else if (net) { grandes = ["Nettoyage", "Premium", "Max"]; }
+    else if (bat) { grandes = ["Essentiel", "Premium", "Max"]; }
+    else { grandes = ["Nettoyage", "Essentiel", "Premium", "Max"]; }
+    Object.keys(cartes).forEach(function (f) { cartes[f].hidden = grandes.indexOf(f) < 0; });
+    listePetites.innerHTML = "";
+    secondaires.forEach(function (f) {
+      var c = cartes[f];
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "petite-formule"; b.dataset.formule = f;
+      b.innerHTML = "<strong>" + f + "</strong> · " + c.querySelector(".secteur").textContent + " · " +
+        c.querySelector(".prix").firstChild.textContent.trim() + " / mois HT";
+      b.addEventListener("click", function () { choisir(f); });
+      listePetites.appendChild(b);
+    });
+    petites.hidden = secondaires.length === 0;
+    if (choisie && grandes.indexOf(choisie) < 0 && secondaires.indexOf(choisie) < 0) choisie = null;
+    majFormulaire(false);
+  }
+
+  function choisir(f) { choisie = f; majFormulaire(true); }
+
+  // Formulaire Tally pré-rempli par les champs cachés « formule » et « metiers ».
+  function majFormulaire(defiler) {
+    Object.keys(cartes).forEach(function (f) { cartes[f].classList.toggle("choisie", f === choisie); });
+    listePetites.querySelectorAll("button").forEach(function (b) { b.classList.toggle("choisie", b.dataset.formule === choisie); });
+    var noms = metiers().map(function (c) { return c.value; });
+    var params = "";
+    if (choisie) params += "&formule=" + encodeURIComponent(choisie);
+    if (noms.length) params += "&metiers=" + encodeURIComponent(noms.join(", "));
+    var src = "https://tally.so/embed/" + TALLY + "?alignLeft=1&hideTitle=1&transparentBackground=1&dynamicHeight=1" + params;
+    var iframe = document.getElementById("tally-pros");
+    if (iframe.getAttribute("data-tally-src") !== src) {
+      iframe.setAttribute("data-tally-src", src);
+      if (iframe.getAttribute("src")) iframe.setAttribute("src", src);
+      if (window.Tally) window.Tally.loadEmbeds();
+    }
+    document.getElementById("lien-tally").href = "https://tally.so/r/" + TALLY + (params ? "?" + params.slice(1) : "");
+    document.getElementById("resume-choix").innerHTML = choisie
+      ? "Formule <strong>" + choisie + "</strong>" + (noms.length ? " pour <strong>" + noms.join(", ") + "</strong>" : "") +
+        ". Sans carte bancaire : la première alerte arrive le lendemain matin. La veille de la fin de l'essai, nous vous envoyons le lien pour continuer ; sans paiement, les alertes s'arrêtent."
+      : "Sans carte bancaire. La première alerte arrive le lendemain matin. La veille de la fin de l'essai, nous vous envoyons le lien pour continuer ; sans paiement, les alertes s'arrêtent, tout simplement.";
+    if (defiler) document.getElementById("essai").scrollIntoView({ behavior: "smooth" });
+  }
+
+  cases.forEach(function (c) { c.addEventListener("change", majFormules); });
+  grille.querySelectorAll(".formule .pied .bouton").forEach(function (b) {
+    b.addEventListener("click", function () { choisir(b.closest(".formule").dataset.formule); });
+  });
+  majFormules();
+})();
+</script>
+<script async src="https://tally.so/widgets/embed.js"></script>
+</body>
+</html>

@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Trouver un artisan ou un nettoyeur – Net'Offres</title>
+  <meta name="description" content="Décrivez vos travaux : gratuitement, jusqu'à 3 artisans ou nettoyeurs de votre secteur vous recontactent.">
+  <meta name="theme-color" content="#13233F">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="entete">
+  <div class="conteneur">
+    <a class="marque" href="./"><span class="pastille">N</span><span>Net<span class="apostrophe">’</span>Offres</span></a>
+    <nav>
+      <a href="pros.html">Vous êtes professionnel ?</a>
+      <a class="bouton discret" href="#demande">Ma demande</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="accroche courte">
+    <div class="conteneur">
+      <h1>Un artisan ou un nettoyeur <em>près de chez vous</em>.</h1>
+      <p class="sous-titre">Peinture, plomberie, électricité, toiture, menuiserie, isolation, films pour vitrage, nettoyage…
+        Décrivez votre besoin en 2 minutes, des professionnels de votre secteur vous recontactent.</p>
+      <div class="actions">
+        <a class="bouton" href="#demande">Décrire mes travaux</a>
+        <span class="rassure">Gratuit · sans engagement</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="comment">
+    <div class="conteneur">
+      <h2>Comment ça marche</h2>
+      <div class="etapes">
+        <div class="etape"><div class="num">1</div><h3>C'est gratuit</h3><p>Vous décrivez vos travaux : type, lieu, délai et, si vous le souhaitez, votre budget. Aucun frais, aucun engagement.</p></div>
+        <div class="etape"><div class="num">2</div><h3>3 pros au plus</h3><p>Votre demande est transmise à 3 professionnels au maximum, du même métier et de votre département. Pas plus : vous ne serez pas submergé d'appels.</p></div>
+        <div class="etape"><div class="num">3</div><h3>Ils vous recontactent</h3><p>Les professionnels intéressés vous appellent ou vous écrivent pour un devis. Vous choisissez librement, ou personne.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="demande" class="doux">
+    <div class="conteneur">
+      <h2>Votre demande</h2>
+      <p class="intro">Une demande par type de travaux. Si vous avez plusieurs chantiers (par exemple peinture et plomberie), envoyez une demande pour chacun.</p>
+      <div class="formulaire" id="bloc-tally" hidden>
+        <iframe id="tally-particuliers" loading="lazy" width="100%" height="900" frameborder="0" marginheight="0" marginwidth="0"
+                title="Demande de travaux Net'Offres"></iframe>
+      </div>
+      <div class="encart" id="bloc-attente">
+        <strong>Le formulaire arrive très bientôt.</strong>
+        <span>En attendant, écrivez à <a href="mailto:contact@netoffres.fr?subject=Demande%20de%20travaux">contact@netoffres.fr</a> :
+          votre nom, votre téléphone, votre code postal, le type de travaux, une description, le délai souhaité et, si vous le voulez, votre budget.</span>
+      </div>
+      <div class="rgpd">
+        <strong>Vos données</strong>
+        <p>Vos coordonnées et votre description sont transmises à <strong>3 professionnels au maximum</strong>, abonnés à Net'Offres,
+          exerçant le métier demandé dans votre département, uniquement pour vous recontacter au sujet de cette demande.
+          Elles ne sont ni vendues ni utilisées pour de la publicité. Elles sont <strong>conservées 6 mois</strong> puis supprimées
+          automatiquement. Vous pouvez demander leur suppression à tout moment en écrivant à
+          <a href="mailto:contact@netoffres.fr?subject=Suppression%20de%20ma%20demande">contact@netoffres.fr</a>.
+          Détails dans la <a href="confidentialite.html#particuliers">politique de confidentialité</a>.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="pied-page">
+  <div class="conteneur">
+    <span>© Net'Offres · <a href="mailto:contact@netoffres.fr">contact@netoffres.fr</a></span>
+    <nav>
+      <a href="mentions-legales.html">Mentions légales</a>
+      <a href="cgv.html">CGV</a>
+      <a href="confidentialite.html">Confidentialité</a>
+    </nav>
+  </div>
+</footer>
+<script>
+  // Identifiant du formulaire Tally « particuliers » : remplacer PARTICULIERS_FORM_ID (voir README).
+  var FORMULAIRE = "PARTICULIERS_FORM_ID";
+  if (!/^PARTICULIERS/.test(FORMULAIRE)) {
+    document.getElementById("tally-particuliers").setAttribute("data-tally-src",
+      "https://tally.so/embed/" + FORMULAIRE + "?alignLeft=1&hideTitle=1&transparentBackground=1&dynamicHeight=1");
+    document.getElementById("bloc-tally").hidden = false;
+    document.getElementById("bloc-attente").hidden = true;
+    var s = document.createElement("script");
+    s.src = "https://tally.so/widgets/embed.js"; s.async = true;
+    s.onerror = function () { var f = document.getElementById("tally-particuliers"); f.src = f.getAttribute("data-tally-src"); };
+    document.body.appendChild(s);
+  }
+</script>
+</body>
+</html>
