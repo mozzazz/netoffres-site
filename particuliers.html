@@ -155,7 +155,11 @@
                    budget: etat.budget || "", description: (etat.description || "").trim() };
         }, 'Le formulaire ne s\'affiche pas ? <a href="{lien}">Ouvrez-le ici</a>.') }
     ],
-    fin: { titre: "Demande envoyée !", texte: "Nous la transmettons dans l'heure à 3 professionnels au plus de votre secteur ; ceux qui sont disponibles vous recontactent directement." }
+    fin: { titre: "Demande envoyée !", texte: function (etat) {
+      return "Votre demande (" + (etat.travaux || "").toLowerCase() + ", " + (etat.code_postal || "") + ") est enregistrée.\n" +
+        "Dans l'heure, nous la transmettons à 3 professionnels au plus de votre secteur et vous recevez un mail de confirmation. Ceux qui sont disponibles vous recontactent directement.\n" +
+        "Pas de mail ? Regardez dans vos courriers indésirables, ou écrivez à contact@netoffres.fr.";
+    } }
   });
 })();
 </script>

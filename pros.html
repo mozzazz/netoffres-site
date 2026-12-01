@@ -28,7 +28,7 @@
 <main>
   <section class="zone-assistant">
     <div class="conteneur">
-      <p class="intro-assistant">Essai gratuit 7 jours, sans carte bancaire : les appels d'offres de vos métiers, chaque matin.</p>
+      <p class="intro-assistant"><span class="pastille-essai">7 jours gratuits</span> Sans carte bancaire : les appels d'offres de vos métiers, chaque matin.</p>
       <div id="assistant">
         <noscript><p>Le formulaire d'essai est ici : <a href="https://tally.so/r/BEkxj4">ouvrir le formulaire</a>.</p></noscript>
       </div>
@@ -82,7 +82,7 @@
   }
   function offre(nom, mise) {
     var o = OFFRES[nom];
-    return { valeur: nom, libelle: nom, detail: o.detail, prix: o.prix, mise: mise,
+    return { valeur: nom, libelle: nom, detail: o.detail, prix: "7 jours gratuits, puis " + o.prix, mise: mise,
              badge: nom === "Premium" && mise.indexOf("petite") < 0 ? "Le plus choisi" : null };
   }
 
@@ -143,8 +143,8 @@
           { valeur: "tous", libelle: "Tous les marchés", detail: "Tous les appels d'offres de vos métiers et départements" },
           { valeur: "petits", libelle: "Les petits marchés", detail: "Badge « Accessible petite entreprise » : moins de 40 000 €" },
           { valeur: "sous-traitance", libelle: "La sous-traitance", detail: "Les marchés gagnés près de chez vous, avec le nom du titulaire" }] },
-      { id: "formule", type: "unique", titre: "Votre formule", colonnes: 1,
-        aide: "Essai gratuit 7 jours, sans carte. Ensuite sans engagement, résiliable à tout moment.",
+      { id: "formule", type: "unique", titre: "Choisissez votre essai gratuit", colonnes: 1,
+        aide: "7 jours offerts sur la formule de votre choix, sans carte bancaire. Vous ne payez que si vous continuez, sans engagement.",
         options: function (etat) {
           var s = secteurs(etat);
           if (s.net && s.bat) return [offre("Premium", "offre offre-avant"), offre("Max", "offre"),
@@ -152,8 +152,8 @@
           if (s.net) return [offre("Nettoyage", "offre"), offre("Premium", "offre offre-avant"), offre("Max", "offre")];
           return [offre("Essentiel", "offre"), offre("Premium", "offre offre-avant"), offre("Max", "offre")];
         } },
-      { id: "coordonnees", type: "libre", titre: "Vos coordonnées",
-        aide: "Dernière étape : votre première alerte arrive le lendemain matin.",
+      { id: "coordonnees", type: "libre", titre: "Démarrez vos 7 jours gratuits",
+        aide: "Dernière étape, sans carte bancaire : votre première alerte arrive le lendemain matin.",
         rendu: ecranTally("BEkxj4", function (etat) {
           return { formule: etat.formule,
                    metiers: (etat.metiers || []).map(function (m) { return LIBELLE[m]; }).join(", "),
@@ -161,7 +161,12 @@
                    types: (etat.types || []).join(" ") };
         }, 'Le formulaire ne s\'affiche pas ? <a href="{lien}">Ouvrez-le ici</a>.') }
     ],
-    fin: { titre: "C'est parti !", texte: "Votre essai est enregistré. Vous recevez un mail de bienvenue dans l'heure, puis votre première alerte le lendemain matin." }
+    fin: { titre: "Votre essai gratuit commence !", texte: function (etat) {
+      var fin = new Date(Date.now() + 7 * 864e5).toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long" });
+      return "Formule " + (etat.formule || "") + " offerte pendant 7 jours, jusqu'au " + fin + ", sans carte bancaire.\n" +
+        "Dans l'heure, vous recevez un mail de bienvenue qui récapitule vos métiers et départements. Votre première alerte arrive le lendemain matin.\n" +
+        "Pas de mail ? Regardez dans vos courriers indésirables ou « Promotions », ou écrivez à contact@netoffres.fr.";
+    } }
   });
 })();
 </script>

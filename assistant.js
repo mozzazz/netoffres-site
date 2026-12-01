@@ -165,7 +165,11 @@
       var e = el("section", "assistant-ecran assistant-fin");
       e.innerHTML = '<svg class="coche" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24"/><path d="M15 27l7 7 15-16"/></svg>';
       e.appendChild(el("h2", "assistant-titre", config.fin.titre));
-      e.appendChild(el("p", "assistant-aide", config.fin.texte));
+      var texte = typeof config.fin.texte === "function" ? config.fin.texte(etat) : config.fin.texte;
+      texte.split("\n").forEach(function (t) { e.appendChild(el("p", "assistant-aide", t)); });
+      var retourAccueil = el("a", "bouton", "Retour à l'accueil");
+      retourAccueil.href = "./";
+      e.appendChild(retourAccueil);
       haut.hidden = true;
       scene.innerHTML = "";
       scene.appendChild(e);
